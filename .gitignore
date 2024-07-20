@@ -1,0 +1,8 @@
+venv/
+.env/
+.idea/
+identifier.sqlite
+*/migrations/
+db.sqlite3
+*/__pycache__/
+
