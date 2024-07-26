@@ -1,6 +1,6 @@
 # EduPlayground
 
-1. Clone the web-app repository: `git@github.com:victoria-prog/EduPlayground.git`
+1. Clone the repository: `git@github.com:victoria-prog/EduPlayground.git`
 2. Navigate to the root directory: `cd EduPlayground`
 3. Set up a virtual environment: `python -m venv venv`
 4. Activate your virtual environment: `source venv/bin/activate`
