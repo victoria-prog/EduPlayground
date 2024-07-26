@@ -3,18 +3,18 @@ from django.contrib.auth.models import BaseUserManager, AbstractBaseUser
 
 
 class CustomUserManager(BaseUserManager):
-    def create_user(self, email, password=None):
-        if not email:
-            raise ValueError('Users must have an email address')
+
+    def create_user(self, email, name, password=None):
         email = self.normalize_email(email)
-        user = self.model(email=email)
+        user = self.model(email=email, name=name)
         user.set_password(password)
         user.save()
         return user
 
-    def create_superuser(self, email, password):
+    def create_superuser(self, email, name, password):
         user = self.create_user(
             email=email,
+            name=name,
             password=password,
         )
 
@@ -26,7 +26,7 @@ class CustomUserManager(BaseUserManager):
 
 class CustomUser(AbstractBaseUser):
     email = models.EmailField(max_length=60, unique=True)
-    name = models.CharField(max_length=100, blank=True)
+    name = models.CharField(max_length=100)
     is_active = models.BooleanField(default=True)
     is_admin = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)

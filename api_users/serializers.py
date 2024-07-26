@@ -19,19 +19,19 @@ class UserCreateSerializer(UserSerializer):
         }
 
     def create(self, validated_data):
-        print(validated_data)
-        name = self.validated_data['name']
-        email = self.validated_data['email']
-        password = self.validated_data['password']
+        name = self.validated_data.get('name')
+        if not name:
+            raise serializers.ValidationError('Please provide your name')
+        email = self.validated_data.get('email')
+        if not email:
+            raise serializers.ValidationError('Please provide your email address')
+        password = self.validated_data.get('password')
         user_obj = User(
             name=name,
             email=email,
         )
         user_obj.set_password(password)
         user_obj.save()
-        print(user_obj)
-        print(User.objects.all())
-        print(User.objects.all())
         return user_obj
 
 
@@ -41,22 +41,3 @@ class UserReadSerializer(UserSerializer):
         fields = [
             'email', 'id', 'name'
         ]
-
-
-class UserGetTokenSerializer(serializers.Serializer):
-    email = serializers.EmailField()
-    password = serializers.CharField(write_only=True)
-
-    def validate(self, data):
-        email = data.get('email')
-        password = data.get('password')
-        if email and password:
-            user = get_object_or_404(User, email=email)
-            if not user:
-                msg = 'Incorrect credentials'
-                raise serializers.ValidationError(msg, code='authorization')
-        else:
-            msg = 'Email and password are required'
-            raise serializers.ValidationError(msg, code='authorization')
-        data['user'] = user
-        return data

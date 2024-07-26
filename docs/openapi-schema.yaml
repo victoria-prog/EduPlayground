@@ -1,0 +1,108 @@
+openapi: 3.0.0
+info:
+  title: EduPlayground API
+  description: API documentation for EduPlayground API
+  version: 1.0.0
+
+paths:
+  /auth/token/login/:
+    post:
+      summary: Login a user
+      description: Authenticates a user with the provided email and name.
+      tags:
+        - auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                name:
+                  type: string
+                  example: Joh
+              required:
+                - email
+                - name
+      responses:
+        '201':
+          description: Authentication successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+        '400':
+          description: Bad request. Invalid Input.
+        '401':
+          description: Authentication failed
+  /api/users/:
+    get:
+      summary:  Returns a list of users.
+      parameters: []
+      operationId: getUsers
+      tags:
+        - users
+      responses:
+        200:
+          description: OK
+        400:
+          description: Bad request.
+        401:
+          description: Authorization information is missing or invalid.
+        404:
+          description: Page was not found.
+    post:
+      summary: Creates a new user with the provided email, name, and password.
+      requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  email:
+                    type: string
+                    format: email
+                    example: user@example.com
+                  name:
+                    type: string
+                    example: John
+                  password:
+                    type: string
+                    format: password
+                    example: password123
+      responses:
+        '201':
+          description: Created
+        400:
+          description: Bad request.
+
+  /users/{id}:
+    get:
+      summary: Returns a user by ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Parameter description in CommonMark or HTML.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          description: OK
+        400:
+          description: Bad request.
+        401:
+          description: Authorization information is missing or invalid.
+        404:
+          description: User with this id was not found.
