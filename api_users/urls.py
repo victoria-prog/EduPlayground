@@ -2,7 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 from . import views
 
-app_name = 'users'
+app_name = 'api_users'
 
 router = SimpleRouter()
 router.register(r'users', views.CustomUserViewSet, basename='users')
