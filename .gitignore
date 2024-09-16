@@ -1,8 +1,11 @@
 venv/
-.env/
+.env
 .idea/
 identifier.sqlite
 */migrations/
+**/migrations/**
+!**/migrations
+!**/migrations/__init__.py
 db.sqlite3
 */__pycache__/
 
